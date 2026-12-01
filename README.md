@@ -103,6 +103,15 @@ Examples:
 
 Keep branches short, lowercase, and use hyphens. Do not put credentials, customer data, or sensitive information in branch names.
 
+If Linear is used for issues and/or projects
+
+- `feature/lin-123-password-reset`
+- `fix/lin-123-login-redirect`
+- `docs/lin-123-api-setup`
+- `refactor/lin-123-user-service`
+- `chore/lin-123-dependency-updates`
+- `hotfix/lin-123-payment-timeout`
+
 ## Pull request workflow
 
 1. Create a branch from the latest default branch.
