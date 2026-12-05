@@ -8,6 +8,7 @@ This repository uses the `skills/` directory. Each subfolder is a self-contained
 - Before starting a task, check the `skills/` directory to see if a relevant tool exists.
 - When a skill is needed, read its `SKILL.md` file for specific instructions.
 - You MUST follow the instructions in the relevant `SKILL.md` file exactly.
+- You MUST update the repo template according to the project, change the README and all template files and naming convesions.
 
 ## Build & Test (if applicable)
 - Build: `[command]`
