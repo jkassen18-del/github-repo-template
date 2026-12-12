@@ -42,6 +42,11 @@ on:
         required: false
         type: string
         default: ""
+      aggregate-setup-command:
+        description: Optional Bash command to install tools needed for report/coverage merging.
+        required: false
+        type: string
+        default: ""
       aggregate-command:
         description: Optional Bash command to merge coverage/reports after artifacts are downloaded.
         required: false
@@ -130,7 +135,7 @@ jobs:
           PY
       - name: Validate retry configuration
         run: |
-          if (( RETRIES < 0 || RETRIES > 3 )); then
+          if [[ ! "$RETRIES" =~ ^[0-3]$ ]]; then
             echo "retries must be between 0 and 3." >&2
             exit 2
           fi
@@ -175,12 +180,24 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Check out caller repository
+        if: inputs.aggregate-command != ''
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
       - name: Download shard reports
         if: inputs.artifact-path != ''
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: shard-results-*
           path: shard-artifacts
+      - name: Prepare aggregation environment
+        if: inputs.aggregate-command != '' && inputs.aggregate-setup-command != ''
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          AGGREGATE_SETUP_COMMAND: ${{ inputs.aggregate-setup-command }}
+        shell: bash
+        run: bash -eo pipefail -c "$AGGREGATE_SETUP_COMMAND"
       - name: Merge reports or coverage (optional)
         if: inputs.aggregate-command != '' && inputs.artifact-path != ''
         working-directory: ${{ inputs.working-directory }}
