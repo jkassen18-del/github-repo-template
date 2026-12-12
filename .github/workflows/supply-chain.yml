@@ -29,7 +29,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Generate SPDX source SBOM
-        uses: anchore/sbom-action@v0
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
         with:
           path: .
           format: spdx-json
@@ -43,6 +43,6 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Attest SBOM provenance
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
         with:
           subject-path: sbom.spdx.json
