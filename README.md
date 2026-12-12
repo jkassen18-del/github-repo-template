@@ -23,7 +23,7 @@ A language-agnostic starting point for application repositories. It provides con
 | Pull requests | PR template and title validation |
 | Issues | Bug report and feature request forms |
 | Dependencies | Dependabot configuration |
-| CI | Pull request metadata and template-integrity validation |
+| CI | Pull request metadata, template validation and reusable parallel test sharding |
 | Dependency security | Dependency review on pull requests |
 | Security | Security policy and responsible disclosure guidance |
 | Ownership | CODEOWNERS starter file |
@@ -76,7 +76,7 @@ For a solo project, use sensible lightweight rules rather than making the reposi
 - Store credentials in GitHub Secrets or, preferably for supported cloud providers, use OIDC.
 - Pin third-party Actions to verified full commit SHAs for high-assurance repositories.
 
-See [CI/CD Blueprint](docs/ci-cd-blueprint.md) for pipeline stages, artifact promotion, runner parallelism and usage-efficient workflow design.
+See [CI/CD Blueprint](docs/ci-cd-blueprint.md) for pipeline stages and artifact promotion, and [Test Sharding](docs/test-sharding.md) for reusable parallel test execution, balanced planning and runner-efficient concurrency.
 
 ## GitHub Free runner strategy
 
