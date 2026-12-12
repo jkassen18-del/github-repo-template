@@ -1,0 +1,51 @@
+name: Reusable Mutation Tests
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Project directory.
+        required: false
+        type: string
+        default: .
+      setup-command:
+        description: Optional dependency installation command.
+        required: false
+        type: string
+        default: ""
+      mutation-command:
+        description: Required framework-specific mutation test command.
+        required: true
+        type: string
+      timeout-minutes:
+        description: Maximum job duration.
+        required: false
+        type: number
+        default: 30
+
+permissions:
+  contents: read
+
+jobs:
+  mutation:
+    name: Mutation testing
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up dependencies
+        if: inputs.setup-command != ''
+        working-directory: ${{ inputs.working-directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ${{ inputs.setup-command }}
+      - name: Run mutation tests
+        working-directory: ${{ inputs.working-directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ${{ inputs.mutation-command }}
