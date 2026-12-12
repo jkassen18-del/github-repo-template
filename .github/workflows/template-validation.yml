@@ -9,6 +9,9 @@ on:
       - ".github/agents/**"
       - ".github/copilot-instructions.md"
       - "scripts/validate-template.py"
+      - "scripts/sharding/**"
+      - "docs/test-sharding.md"
+      - ".github/workflows/reusable-test-shards.yml"
       - ".github/workflows/template-validation.yml"
   push:
     branches: [main]
