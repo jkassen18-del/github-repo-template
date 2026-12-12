@@ -14,7 +14,7 @@ Do not rebuild separately for each environment. Promote the exact artifact that 
 
 ## GitHub Free runner capacity
 
-GitHub documents up to 20 concurrent standard GitHub-hosted jobs for GitHub Free, with a separate lower macOS cap. This is an account-level ceiling, not a target every workflow should consume. A workflow cannot raise the plan limit.
+GitHub documents up to 20 concurrent standard GitHub-hosted jobs for GitHub Free, with a separate 5-job macOS cap. This is an account-level ceiling, not a target every workflow should consume. A workflow cannot raise the plan limit. GitHub Free currently includes $12 USD of monthly compute usage for eligible private/internal standard-runner usage, 500 MB shared artifact/package storage and 10 GB cache storage per repository. Standard hosted runners in public repositories are free.
 
 Use the matrix strategy setting max-parallel: 20 only when a project genuinely needs that many independent jobs. It limits parallel jobs from that matrix; it does not reserve or guarantee all account slots. Start with a small matrix and increase parallelism only when the extra coverage is useful.
 
