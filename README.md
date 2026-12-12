@@ -1,6 +1,6 @@
 # Universal GitHub Repository Template
 
-A language-agnostic starting point for application repositories. It provides consistent Git conventions, pull-request and issue templates, baseline GitHub Actions, Dependabot, and security/documentation files.
+A language-agnostic starting point for application repositories. It provides consistent Git conventions, pull-request and issue templates, baseline GitHub Actions, Dependabot, security/documentation files, and reusable AI-agent instructions, agents and skills.
 
 > This template intentionally does not assume a programming language, package manager, build command, or deployment target. Add the relevant build and test commands after creating a repository from this template.
 
@@ -28,6 +28,17 @@ A language-agnostic starting point for application repositories. It provides con
 | Security | Security policy and responsible disclosure guidance |
 | Ownership | CODEOWNERS starter file |
 | Consistency | EditorConfig and Git attributes |
+
+## AI-assisted engineering
+
+The template includes a shared `AGENTS.md`, GitHub Copilot instructions, specialised planner/implementer/reviewer agents, and an Agent Skills-compatible engineering workflow under `.agents/skills/`. The existing `skills/` library remains the specialist procedure catalogue.
+
+- **Planner:** inspect the codebase, surface assumptions, define acceptance criteria and plan verification before non-trivial implementation.
+- **Implementer:** follow the approved plan, preserve existing conventions, add tests and report exact validation results.
+- **Reviewer:** independently inspect correctness, security, reliability, tests and CI/CD risks before merge.
+- **Engineering workflow skill:** reusable inspect → plan → implement → verify → review → report procedure.
+
+Keep always-loaded instructions concise. Put specialised procedures in on-demand skills and file-specific rules in `.github/instructions/`. Do not duplicate large instruction sets across agent files.
 
 ## Repository settings checklist
 
@@ -64,6 +75,12 @@ For a solo project, use sensible lightweight rules rather than making the reposi
 - Use protected GitHub Environments for staging and production.
 - Store credentials in GitHub Secrets or, preferably for supported cloud providers, use OIDC.
 - Pin third-party Actions to verified full commit SHAs for high-assurance repositories.
+
+See [CI/CD Blueprint](docs/ci-cd-blueprint.md) for pipeline stages, artifact promotion, runner parallelism and usage-efficient workflow design.
+
+## GitHub Free runner strategy
+
+GitHub Free documents up to 20 concurrent standard hosted jobs. That is a ceiling, not a target every workflow should consume. Use matrix parallelism only for useful coverage, cancel superseded PR checks, keep deployment concurrency separate, and monitor included usage. Public repositories receive free standard hosted runner usage; private-repository usage is subject to the account's included allowance and billing rules.
 
 ## Commit conventions
 
