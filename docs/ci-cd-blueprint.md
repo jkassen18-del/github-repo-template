@@ -20,6 +20,15 @@ Use the matrix strategy setting max-parallel: 20 only when a project genuinely n
 
 Use concurrency groups to cancel superseded pull-request checks. Never cancel an in-progress deployment; serialize deployments per environment instead.
 
+## Parallel test sharding
+
+Use the reusable workflow and duration-balanced planner in
+[Test Sharding](test-sharding.md) when a project's test suite benefits from
+parallel execution. Start with a small shard count, cap `max-parallel`, and
+avoid multiplying shard, OS and runtime dimensions without a clear coverage
+reason. See that guide for static, runner-native and historical-duration
+strategies, retry limits, artifact handling and local planner tests.
+
 ## Keep usage efficient
 
 - Prefer Linux runners unless Windows/macOS validation is required.
