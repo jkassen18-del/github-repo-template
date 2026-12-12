@@ -13,6 +13,13 @@ on:
       - "docs/test-sharding.md"
       - ".github/workflows/reusable-test-shards.yml"
       - ".github/workflows/template-validation.yml"
+      - ".github/workflows/**"
+      - "scripts/quality/**"
+      - "docs/quality-gates.md"
+      - "docs/release-and-provenance.md"
+      - "docs/deployment-and-rollback.md"
+      - "docs/production-readiness.md"
+      - ".github/CODEOWNERS"
   push:
     branches: [main]
     paths:
@@ -54,3 +61,5 @@ jobs:
         run: python3 -m unittest discover -s scripts/sharding -p 'test_*.py'
       - name: Smoke-test shard planner output
         run: python3 scripts/sharding/plan_shards.py --shards 3 --tests-json '["tests/a.py","tests/b.py","tests/c.py"]'
+      - name: Test quality helper scripts
+        run: python3 -m unittest discover -s scripts/quality -p 'test_*.py'
