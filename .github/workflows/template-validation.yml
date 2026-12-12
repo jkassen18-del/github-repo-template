@@ -19,6 +19,7 @@ on:
       - "docs/release-and-provenance.md"
       - "docs/deployment-and-rollback.md"
       - "docs/production-readiness.md"
+      - "docs/security-automation.md"
       - ".github/CODEOWNERS"
   push:
     branches: [main]
