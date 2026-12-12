@@ -35,3 +35,27 @@ Run provider-specific health checks and application smoke tests. Confirm key dep
 ## Concurrency
 
 Serialize deployments per environment. Do not cancel an in-progress production deployment merely because a newer commit arrived. Cancel superseded pre-deployment CI checks instead.
+
+## Reusable protected deployment workflow
+
+The `.github/workflows/reusable-deployment.yml` workflow binds a deployment job to a named GitHub Environment, serializes deployments for that environment, runs the provider-specific deployment command and then runs a required health-check command. Configure environment protection rules and required reviewers in repository settings; the workflow file alone does not create approvals.
+
+Example caller:
+
+```yaml
+name: Deploy staging
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  deploy:
+    uses: ./.github/workflows/reusable-deployment.yml
+    with:
+      environment: staging
+      deploy-command: ./scripts/deploy.sh staging
+      health-check-command: ./scripts/health-check.sh https://staging.example.invalid/health
+```
+
+Replace example commands with reviewed scripts that deploy the already-built immutable artifact. Configure OIDC trust in the cloud provider and grant the minimum required permissions. A production caller should use `environment: production` and the protected production Environment.
