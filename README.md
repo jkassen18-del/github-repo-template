@@ -23,8 +23,8 @@ A language-agnostic starting point for application repositories. It provides con
 | Pull requests | PR template and title validation |
 | Issues | Bug report and feature request forms |
 | Dependencies | Dependabot configuration |
-| CI | Pull request metadata, template validation and reusable parallel test sharding |
-| Dependency security | Dependency review on pull requests |
+| CI | PR validation, CodeQL, Trivy, Gitleaks, SBOM/provenance, release automation and reusable quality/test workflows |
+| Dependency security | Dependency review, secret scanning and filesystem vulnerability / IaC scanning |
 | Security | Security policy and responsible disclosure guidance |
 | Ownership | CODEOWNERS starter file |
 | Consistency | EditorConfig and Git attributes |
@@ -76,7 +76,9 @@ For a solo project, use sensible lightweight rules rather than making the reposi
 - Store credentials in GitHub Secrets or, preferably for supported cloud providers, use OIDC.
 - Pin third-party Actions to verified full commit SHAs for high-assurance repositories.
 
-See [CI/CD Blueprint](docs/ci-cd-blueprint.md) for pipeline stages and artifact promotion, and [Test Sharding](docs/test-sharding.md) for reusable parallel test execution, balanced planning and runner-efficient concurrency.
+See [CI/CD Blueprint](docs/ci-cd-blueprint.md) for pipeline stages and artifact promotion, [Test Sharding](docs/test-sharding.md) for runner-efficient parallel tests, [Quality Gates](docs/quality-gates.md) for coverage / mutation / flaky-test controls, [Release and Provenance](docs/release-and-provenance.md) for SBOMs and attestations, and [Deployment and Rollback](docs/deployment-and-rollback.md) for environment promotion.
+
+Review the [Production Readiness Checklist](docs/production-readiness.md) after creating each repository. The included security and release workflows are generic starting points; confirm language support, account settings, plan availability and project-specific artifact requirements before making their checks required.
 
 ## GitHub Free runner strategy
 
