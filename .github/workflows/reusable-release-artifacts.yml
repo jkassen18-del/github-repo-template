@@ -18,7 +18,7 @@ on:
         type: string
     secrets:
       RELEASE_TOKEN:
-        description: Token with contents: write, if GITHUB_TOKEN cannot publish release assets.
+        description: 'Token with contents: write, if GITHUB_TOKEN cannot publish release assets.'
         required: false
 
 permissions:
