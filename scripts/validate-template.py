@@ -8,11 +8,24 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
     "README.md",
     "AGENTS.md",
+    "SECURITY.md",
+    ".github/CODEOWNERS",
     ".github/copilot-instructions.md",
     ".github/agents/planner.agent.md",
     ".github/agents/implementer.agent.md",
     ".github/agents/reviewer.agent.md",
     ".agents/skills/engineering-workflow/SKILL.md",
+    ".github/workflows/codeql.yml",
+    ".github/workflows/secret-scan.yml",
+    ".github/workflows/filesystem-security.yml",
+    ".github/workflows/supply-chain.yml",
+    ".github/workflows/release-please.yml",
+    ".github/workflows/reusable-quality-gates.yml",
+    ".github/workflows/reusable-mutation-tests.yml",
+    ".github/workflows/reusable-test-report-audit.yml",
+    "scripts/quality/check_coverage.py",
+    "scripts/quality/audit_junit.py",
+    "docs/production-readiness.md",
 ]
 errors = []
 
