@@ -29,3 +29,9 @@ The workflow attests the generated SBOM using GitHub artifact attestations. For 
 ## Permissions and setup
 
 The release workflow requires `contents: write` and `pull-requests: write`. The supply-chain workflow requires OIDC and attestation permissions. Review repository Actions policies and plan support before enabling these workflows. Do not grant write permissions globally.
+
+## Publishing release assets
+
+The reusable `.github/workflows/reusable-release-artifacts.yml` workflow can build project-specific release files, verify that the configured glob matches files, generate SHA-256 checksum sidecars and upload both files to the GitHub Release. Call it from a project workflow triggered by `release: published`; supply the actual build command and artifact path. Do not assume a universal output directory or package format.
+
+The reusable workflow needs `contents: write` for the publishing job. The default `GITHUB_TOKEN` is used unless a narrowly scoped `RELEASE_TOKEN` is explicitly passed. Prefer the default token.
