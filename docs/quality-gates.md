@@ -8,7 +8,8 @@ Call `.github/workflows/reusable-quality-gates.yml` from a project workflow and 
 
 - `setup-command`: deterministic dependency installation from the committed lockfile.
 - `lint-command` and `typecheck-command`: static quality checks.
-- `test-command`: unit and integration tests.
+- `test-command`: unit tests.
+- `integration-test-command` and `e2e-test-command`: optional integration and end-to-end suites.
 - `build-command`: production build or package.
 - `coverage-file` and `coverage-threshold`: optional Cobertura XML or LCOV line coverage gate.
 - `junit-report-glob`: optional JUnit XML reports for test-result auditing.
@@ -30,14 +31,16 @@ jobs:
       setup-command: npm ci
       lint-command: npm run lint
       typecheck-command: npm run typecheck
-      test-command: npm test -- --ci
+      test-command: npm run test:unit -- --ci
+      integration-test-command: npm run test:integration
+      e2e-test-command: npm run test:e2e
       build-command: npm run build
       coverage-file: coverage/cobertura-coverage.xml
       coverage-threshold: 80
       junit-report-glob: test-results/**/*.xml
 ```
 
-Do not copy this example blindly. Remove commands your project does not have and ensure the test runner emits the selected report format.
+Do not copy this example blindly. Remove commands your project does not have and ensure the test runner emits the selected report format. Keep test credentials out of untrusted pull-request workflows.
 
 ## Coverage policy
 
