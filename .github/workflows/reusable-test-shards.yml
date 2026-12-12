@@ -13,6 +13,11 @@ on:
         required: false
         type: number
         default: 4
+      setup-command:
+        description: Optional Bash command to install dependencies or prepare test services.
+        required: false
+        type: string
+        default: ""
       test-command:
         description: Bash command to run. Supports {shard}, {total}, and {tests} placeholders.
         required: true
@@ -97,6 +102,7 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
+      SETUP_COMMAND: ${{ inputs.setup-command }}
       TEST_COMMAND: ${{ inputs.test-command }}
       SHARD: ${{ matrix.shard }}
       TOTAL_SHARDS: ${{ needs.plan.outputs.shard_count }}
@@ -117,6 +123,17 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
               env.write("SHARD_TEST_ARGS=" + shlex.join(tests) + "\n")
           PY
+      - name: Validate retry configuration
+        run: |
+          if (( RETRIES < 0 || RETRIES > 3 )); then
+            echo "retries must be between 0 and 3." >&2
+            exit 2
+          fi
+      - name: Prepare test environment
+        if: env.SETUP_COMMAND != ''
+        working-directory: ${{ inputs.working-directory }}
+        shell: bash
+        run: bash -eo pipefail -c "$SETUP_COMMAND"
       - name: Run test shard (with bounded retries)
         working-directory: ${{ inputs.working-directory }}
         shell: bash
