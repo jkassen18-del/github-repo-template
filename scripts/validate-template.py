@@ -23,9 +23,12 @@ REQUIRED = [
     ".github/workflows/reusable-quality-gates.yml",
     ".github/workflows/reusable-mutation-tests.yml",
     ".github/workflows/reusable-test-report-audit.yml",
+    ".github/workflows/reusable-release-artifacts.yml",
+    ".github/workflows/reusable-deployment.yml",
     "scripts/quality/check_coverage.py",
     "scripts/quality/audit_junit.py",
     "docs/production-readiness.md",
+    "docs/security-automation.md",
 ]
 errors = []
 
