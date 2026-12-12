@@ -31,6 +31,7 @@ jobs:
     with:
       shard-count: 4
       max-parallel: 4
+      setup-command: "npm ci"
       # Replace with the command and shard syntax supported by your test runner.
       # {shard} and {total} are 1-based; {tests} is a shell-escaped list of targets.
       test-command: "npm test -- --shard={shard}/{total}"
@@ -76,11 +77,13 @@ reduce balancing quality. It does not collect timings automatically.
 |---|---:|---|
 | `shard-count` | 4 | Number of shards in the matrix |
 | `max-parallel` | 4 | Maximum concurrent shard jobs in this workflow |
+| `setup-command` | empty | Optional per-shard install or test-environment setup command |
 | `test-command` | required | Project command; supports `{shard}`, `{total}`, `{tests}` |
 | `test-files` | `[]` | JSON array of targets to distribute |
 | `durations-file` | empty | Optional historical duration JSON |
 | `working-directory` | `.` | Test command working directory |
 | `artifact-path` | empty | Optional report/coverage path to upload per shard |
+| `aggregate-command` | empty | Optional command to merge reports/coverage after artifacts download |
 | `runner` | `ubuntu-latest` | Hosted runner label |
 | `timeout-minutes` | 20 | Per-shard timeout |
 | `retries` | 0 | Additional attempts after failure (bounded 0–3 recommended) |
@@ -101,8 +104,10 @@ Start with 2–4 shards for a small suite, 4–8 for a medium suite, and increas
 only when measured wall-clock time improves. These are starting points, not
 rules. Set `max-parallel` below the account's practical runner capacity when
 other workflows need capacity. Matrix jobs multiply across dimensions: 8 shards
-across 3 operating systems creates 24 jobs, not 8. Avoid multiplying OS/runtime
-matrices unless that coverage is required.
+across 3 operating systems creates 24 jobs, not 8. A caller can add an OS or
+runtime matrix around the reusable-workflow job and pass the selected runner
+through its `runner` input; each combination then runs the full shard plan.
+Avoid multiplying OS/runtime matrices unless that coverage is required.
 
 A matrix's `max-parallel` limits only that matrix; it does not reserve runner
 slots or guarantee account-wide capacity. Use workflow-level concurrency to
