@@ -42,6 +42,11 @@ on:
         required: false
         type: string
         default: ""
+      aggregate-command:
+        description: Optional Bash command to merge coverage/reports after artifacts are downloaded.
+        required: false
+        type: string
+        default: ""
       runner:
         description: GitHub-hosted runner label.
         required: false
@@ -176,6 +181,14 @@ jobs:
         with:
           pattern: shard-results-*
           path: shard-artifacts
+      - name: Merge reports or coverage (optional)
+        if: inputs.aggregate-command != '' && inputs.artifact-path != ''
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          AGGREGATE_COMMAND: ${{ inputs.aggregate-command }}
+          SHARD_ARTIFACTS_DIR: ${{ github.workspace }}/shard-artifacts
+        shell: bash
+        run: bash -eo pipefail -c "$AGGREGATE_COMMAND"
       - name: Publish aggregate summary
         env:
           TEST_RESULT: ${{ needs.test.result }}
