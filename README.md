@@ -23,7 +23,7 @@ A language-agnostic starting point for application repositories. It provides con
 | Pull requests | PR template and title validation |
 | Issues | Bug report and feature request forms |
 | Dependencies | Dependabot configuration |
-| CI | Pull request metadata validation |
+| CI | Pull request metadata and template-integrity validation |
 | Dependency security | Dependency review on pull requests |
 | Security | Security policy and responsible disclosure guidance |
 | Ownership | CODEOWNERS starter file |
