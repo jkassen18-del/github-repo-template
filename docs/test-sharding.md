@@ -83,6 +83,7 @@ reduce balancing quality. It does not collect timings automatically.
 | `durations-file` | empty | Optional historical duration JSON |
 | `working-directory` | `.` | Test command working directory |
 | `artifact-path` | empty | Optional report/coverage path to upload per shard |
+| `aggregate-setup-command` | empty | Optional install command for merge/report tooling |
 | `aggregate-command` | empty | Optional command to merge reports/coverage after artifacts download |
 | `runner` | `ubuntu-latest` | Hosted runner label |
 | `timeout-minutes` | 20 | Per-shard timeout |
@@ -91,8 +92,10 @@ reduce balancing quality. It does not collect timings automatically.
 The workflow sets `fail-fast: false` so every shard can report its outcome.
 Each shard can upload a separate artifact. The aggregate job downloads reports
 and fails the reusable workflow if any shard fails. Coverage formats differ by
-language, so merging coverage files is intentionally left to a project-specific
-step/tool rather than pretending a generic merge is safe.
+language, so the workflow exposes optional `aggregate-setup-command` and
+`aggregate-command` inputs plus `SHARD_ARTIFACTS_DIR` for a project-specific
+merge tool rather than pretending a generic merge is safe. The aggregation job
+checks out the caller repository before running those commands.
 
 Retries can hide flaky tests if overused. Keep them low, retain the original
 failure output in logs, and track flaky tests instead of treating retries as a
