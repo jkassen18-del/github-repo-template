@@ -27,6 +27,16 @@ on:
         description: Required test command.
         required: true
         type: string
+      integration-test-command:
+        description: Optional integration test command.
+        required: false
+        type: string
+        default: ""
+      e2e-test-command:
+        description: Optional end-to-end test command.
+        required: false
+        type: string
+        default: ""
       build-command:
         description: Optional production build command.
         required: false
@@ -47,10 +57,6 @@ on:
         required: false
         type: string
         default: ""
-    secrets:
-      CI_TOKEN:
-        required: false
-
 permissions:
   contents: read
 
@@ -91,6 +97,20 @@ jobs:
         run: |
           set -euo pipefail
           ${{ inputs.test-command }}
+      - name: Integration tests
+        if: inputs.integration-test-command != ''
+        working-directory: ${{ inputs.working-directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ${{ inputs.integration-test-command }}
+      - name: End-to-end tests
+        if: inputs.e2e-test-command != ''
+        working-directory: ${{ inputs.working-directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ${{ inputs.e2e-test-command }}
       - name: Enforce line coverage
         if: inputs.coverage-file != ''
         working-directory: ${{ inputs.working-directory }}
