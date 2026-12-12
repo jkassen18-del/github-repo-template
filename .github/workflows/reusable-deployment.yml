@@ -1,0 +1,62 @@
+name: Reusable Protected Deployment
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: GitHub Environment name (configure required reviewers in repository settings).
+        required: true
+        type: string
+      working-directory:
+        description: Directory containing deployment scripts.
+        required: false
+        type: string
+        default: .
+      deploy-command:
+        description: Provider-specific command to deploy the already-built artifact.
+        required: true
+        type: string
+      health-check-command:
+        description: Command that verifies the deployment and exits non-zero on failure.
+        required: true
+        type: string
+      timeout-minutes:
+        description: Maximum deployment job duration.
+        required: false
+        type: number
+        default: 20
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    environment:
+      name: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out deployment scripts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Deploy immutable artifact
+        working-directory: ${{ inputs.working-directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ${{ inputs.deploy-command }}
+      - name: Verify deployment health
+        working-directory: ${{ inputs.working-directory }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ${{ inputs.health-check-command }}
