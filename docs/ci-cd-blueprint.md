@@ -55,3 +55,7 @@ strategies, retry limits, artifact handling and local planner tests.
 Before enabling a build/deploy workflow, identify and document the runtime/version, package manager and lockfile, install/lint/typecheck/test/build commands, test services, artifact digest, scanners, release strategy, deployment targets, environment secrets/permissions, smoke checks, rollback strategy and migration order.
 
 Then create a workflow that runs the same commands developers use locally. Keep generic template validation separate from application build and release pipelines.
+
+## Security workflows
+
+The template includes CodeQL analysis, Gitleaks secret scanning, Trivy filesystem vulnerability / IaC scanning, dependency review, and source SBOM provenance attestation. These are baseline controls, not universal proof of coverage: confirm language support, enable repository-level GitHub security settings, and add image / artifact scans for the project's actual release format. See [Security Automation](security-automation.md).
