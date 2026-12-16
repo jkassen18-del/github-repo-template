@@ -14,32 +14,79 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-production
+  group: deploy-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  approval:
-    name: Await Production Approval
+  resolve-tag:
+    name: Resolve Deploy Tag
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    environment:
-      name: production
-      url: https://prod.example.com
+    timeout-minutes: 5
+    outputs:
+      deploy_tag: ${{ steps.tag.outputs.deploy_tag }}
     steps:
-      - name: Confirm deployment request
+      - name: Resolve release or manual tag
+        id: tag
+        shell: bash
         run: |
-          echo "Deployment approved for tag ${DEPLOY_TAG}."
-        env:
-          DEPLOY_TAG: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.image_tag) || github.event.release.tag_name }}
+          set -euo pipefail
+          tag="${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.image_tag) || github.event.release.tag_name }}"
+          if [[ -z "$tag" ]]; then
+            echo "image_tag is required for workflow_dispatch runs." >&2
+            exit 1
+          fi
+          echo "deploy_tag=$tag" >> "$GITHUB_OUTPUT"
 
-  deploy:
-    name: Deploy Approved Release
-    needs: approval
+  deploy-production1:
+    name: Deploy production1
+    needs: resolve-tag
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency:
+      group: deploy-production1
+      cancel-in-progress: false
+    environment:
+      name: production1
+      url: https://prod1.example.com
     steps:
       - uses: actions/checkout@v4
-      - name: Deploy approved tag
+      - name: Deploy production1 tag
         env:
-          IMAGE_TAG: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.image_tag) || github.event.release.tag_name }}
-        run: ./scripts/deploy.sh production "$IMAGE_TAG"
+          IMAGE_TAG: ${{ needs.resolve-tag.outputs.deploy_tag }}
+        run: ./scripts/deploy.sh production1 "$IMAGE_TAG"
+
+  deploy-production2:
+    name: Deploy production2
+    needs: resolve-tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-production2
+      cancel-in-progress: false
+    environment:
+      name: production2
+      url: https://prod2.example.com
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy production2 tag
+        env:
+          IMAGE_TAG: ${{ needs.resolve-tag.outputs.deploy_tag }}
+        run: ./scripts/deploy.sh production2 "$IMAGE_TAG"
+
+  deploy-production3:
+    name: Deploy production3
+    needs: resolve-tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-production3
+      cancel-in-progress: false
+    environment:
+      name: production3
+      url: https://prod3.example.com
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy production3 tag
+        env:
+          IMAGE_TAG: ${{ needs.resolve-tag.outputs.deploy_tag }}
+        run: ./scripts/deploy.sh production3 "$IMAGE_TAG"
