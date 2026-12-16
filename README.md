@@ -58,7 +58,7 @@ CI also enforces two guardrails on pull requests:
 Default pipeline shape in this template:
 
 - Pre-merge (`pull_request`): separate `Build` and `Test` workflows plus PR governance checks.
-- Post-merge (`push` to `main`): a single `Build Test Release` workflow runs build, test, and release creation.
+- Post-merge (`push` to `main`): a single `Release` workflow runs build, test, and release creation.
 - Deployment is triggered from release publication and gated by environment approval.
 
 ## Template governance defaults
