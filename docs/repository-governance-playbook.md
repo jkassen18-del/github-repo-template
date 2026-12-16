@@ -32,7 +32,8 @@ If merge queue is enabled, ensure required workflows also support `merge_group`.
 
 ## 3. Environment protection for deployment
 
-Create a `production` environment and configure:
+Create deployment environments and configure each one (`staging`,
+`pre-production`, `production`):
 
 - Required reviewers (`<team-slug>` or named users)
 - Prevent self-review
@@ -54,7 +55,8 @@ Open a test PR and confirm:
 3. Editing a workflow without `workflow-change-approved` fails PR validation.
 4. Workflow edit passes once the label is added.
 5. Merge to `main` triggers the single `Build Test Release` workflow and creates a release.
-6. Deployment waits for production environment approval.
+6. Deployment run shows **Review deployments** with selectable environments and
+  only approved environments proceed.
 
 ## 6. Ongoing maintenance
 

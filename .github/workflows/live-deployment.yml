@@ -14,32 +14,79 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-production
+  group: deploy-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  approval:
-    name: Await Production Approval
+  resolve-tag:
+    name: Resolve Deploy Tag
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
+    outputs:
+      deploy_tag: ${{ steps.tag.outputs.deploy_tag }}
+    steps:
+      - name: Resolve release or manual tag
+        id: tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.image_tag) || github.event.release.tag_name }}"
+          if [[ -z "$tag" ]]; then
+            echo "image_tag is required for workflow_dispatch runs." >&2
+            exit 1
+          fi
+          echo "deploy_tag=$tag" >> "$GITHUB_OUTPUT"
+
+  deploy-staging:
+    name: Deploy staging
+    needs: resolve-tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+    environment:
+      name: staging
+      url: https://staging.example.com
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy staging tag
+        env:
+          IMAGE_TAG: ${{ needs.resolve-tag.outputs.deploy_tag }}
+        run: ./scripts/deploy.sh staging "$IMAGE_TAG"
+
+  deploy-pre-production:
+    name: Deploy pre-production
+    needs: resolve-tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-pre-production
+      cancel-in-progress: false
+    environment:
+      name: pre-production
+      url: https://preprod.example.com
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy pre-production tag
+        env:
+          IMAGE_TAG: ${{ needs.resolve-tag.outputs.deploy_tag }}
+        run: ./scripts/deploy.sh pre-production "$IMAGE_TAG"
+
+  deploy-production:
+    name: Deploy production
+    needs: resolve-tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
     environment:
       name: production
       url: https://prod.example.com
     steps:
-      - name: Confirm deployment request
-        run: |
-          echo "Deployment approved for tag ${DEPLOY_TAG}."
-        env:
-          DEPLOY_TAG: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.image_tag) || github.event.release.tag_name }}
-
-  deploy:
-    name: Deploy Approved Release
-    needs: approval
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
       - uses: actions/checkout@v4
-      - name: Deploy approved tag
+      - name: Deploy production tag
         env:
-          IMAGE_TAG: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.image_tag) || github.event.release.tag_name }}
+          IMAGE_TAG: ${{ needs.resolve-tag.outputs.deploy_tag }}
         run: ./scripts/deploy.sh production "$IMAGE_TAG"
