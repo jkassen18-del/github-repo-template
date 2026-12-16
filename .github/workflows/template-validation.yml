@@ -17,23 +17,6 @@ on:
       - "docs/test-sharding.md"
       - ".github/workflows/reusable-test-shards.yml"
       - ".github/workflows/template-validation.yml"
-  push:
-    branches: [main]
-    paths:
-      - "AGENTS.md"
-      - "README.md"
-      - ".agents/**"
-      - ".github/agents/**"
-      - ".github/instructions/**"
-      - ".github/copilot-instructions.md"
-      - "scripts/validate-template.py"
-      - "scripts/validate-governance-files.py"
-      - "scripts/validate_pr_changes.py"
-      - "scripts/sharding/**"
-      - "docs/repository-governance-playbook.md"
-      - "docs/test-sharding.md"
-      - ".github/workflows/reusable-test-shards.yml"
-      - ".github/workflows/template-validation.yml"
   workflow_dispatch:
 
 permissions:

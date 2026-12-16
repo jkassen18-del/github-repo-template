@@ -49,11 +49,11 @@ Create required labels used by CI policy:
 
 Open a test PR and confirm:
 
-1. `Build` and `Test` run and pass.
+1. `Build` and `Test` run and pass on the PR.
 2. PR validation jobs run and pass.
 3. Editing a workflow without `workflow-change-approved` fails PR validation.
 4. Workflow edit passes once the label is added.
-5. Merge to `main` triggers release creation.
+5. Merge to `main` triggers the single `Build Test Release` workflow and creates a release.
 6. Deployment waits for production environment approval.
 
 ## 6. Ongoing maintenance
