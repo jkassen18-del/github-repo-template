@@ -32,11 +32,11 @@ If merge queue is enabled, ensure required workflows also support `merge_group`.
 
 ## 3. Environment protection for deployment
 
-Create deployment environments and configure each one (for example `production1`,
-`production2`, `production3`):
+Create deployment environments and configure each one (`staging`,
+`pre-production`, `production`):
 
 - Required reviewers (`<team-slug>` or named users)
-- Prevent self-review where your operating model allows it
+- Prevent self-review
 - Restrict deployments to protected branches/tags
 - Store deployment secrets at the environment scope
 

@@ -37,56 +37,56 @@ jobs:
           fi
           echo "deploy_tag=$tag" >> "$GITHUB_OUTPUT"
 
-  deploy-production1:
-    name: Deploy production1
+  deploy-staging:
+    name: Deploy staging
     needs: resolve-tag
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
-      group: deploy-production1
+      group: deploy-staging
       cancel-in-progress: false
     environment:
-      name: production1
-      url: https://prod1.example.com
+      name: staging
+      url: https://staging.example.com
     steps:
       - uses: actions/checkout@v4
-      - name: Deploy production1 tag
+      - name: Deploy staging tag
         env:
           IMAGE_TAG: ${{ needs.resolve-tag.outputs.deploy_tag }}
-        run: ./scripts/deploy.sh production1 "$IMAGE_TAG"
+        run: ./scripts/deploy.sh staging "$IMAGE_TAG"
 
-  deploy-production2:
-    name: Deploy production2
+  deploy-pre-production:
+    name: Deploy pre-production
     needs: resolve-tag
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
-      group: deploy-production2
+      group: deploy-pre-production
       cancel-in-progress: false
     environment:
-      name: production2
-      url: https://prod2.example.com
+      name: pre-production
+      url: https://preprod.example.com
     steps:
       - uses: actions/checkout@v4
-      - name: Deploy production2 tag
+      - name: Deploy pre-production tag
         env:
           IMAGE_TAG: ${{ needs.resolve-tag.outputs.deploy_tag }}
-        run: ./scripts/deploy.sh production2 "$IMAGE_TAG"
+        run: ./scripts/deploy.sh pre-production "$IMAGE_TAG"
 
-  deploy-production3:
-    name: Deploy production3
+  deploy-production:
+    name: Deploy production
     needs: resolve-tag
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
-      group: deploy-production3
+      group: deploy-production
       cancel-in-progress: false
     environment:
-      name: production3
-      url: https://prod3.example.com
+      name: production
+      url: https://prod.example.com
     steps:
       - uses: actions/checkout@v4
-      - name: Deploy production3 tag
+      - name: Deploy production tag
         env:
           IMAGE_TAG: ${{ needs.resolve-tag.outputs.deploy_tag }}
-        run: ./scripts/deploy.sh production3 "$IMAGE_TAG"
+        run: ./scripts/deploy.sh production "$IMAGE_TAG"
