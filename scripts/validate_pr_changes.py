@@ -40,6 +40,9 @@ TEXT_EXTENSIONS = {
 
 EXCLUDE_PATHS = {
     ".github/pull_request_template.md",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "README.md",
+    "scripts/validate_pr_changes.py",
 }
 
 
@@ -63,6 +66,10 @@ def find_placeholders(files: list[str]) -> list[str]:
 
         path = ROOT / relative
         if not path.is_file():
+            continue
+
+        # Skip markdown docs to avoid false positives on explanatory template text.
+        if path.suffix.lower() == ".md":
             continue
 
         if path.suffix.lower() not in TEXT_EXTENSIONS and "." in path.name:
