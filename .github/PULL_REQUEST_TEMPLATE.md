@@ -44,3 +44,4 @@
 - [ ] I have reviewed my changes
 - [ ] Documentation updated where necessary
 - [ ] Breaking changes are clearly identified
+- [ ] If this PR changes `.github/workflows/*`, I added the `workflow-change-approved` label

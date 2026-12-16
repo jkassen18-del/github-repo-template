@@ -1,4 +1,4 @@
-name: Template validation
+name: Repository Validation
 
 on:
   pull_request:
@@ -7,9 +7,13 @@ on:
       - "README.md"
       - ".agents/**"
       - ".github/agents/**"
+      - ".github/instructions/**"
       - ".github/copilot-instructions.md"
       - "scripts/validate-template.py"
+      - "scripts/validate-governance-files.py"
+      - "scripts/validate_pr_changes.py"
       - "scripts/sharding/**"
+      - "docs/repository-governance-playbook.md"
       - "docs/test-sharding.md"
       - ".github/workflows/reusable-test-shards.yml"
       - ".github/workflows/template-validation.yml"
@@ -20,9 +24,13 @@ on:
       - "README.md"
       - ".agents/**"
       - ".github/agents/**"
+      - ".github/instructions/**"
       - ".github/copilot-instructions.md"
       - "scripts/validate-template.py"
+      - "scripts/validate-governance-files.py"
+      - "scripts/validate_pr_changes.py"
       - "scripts/sharding/**"
+      - "docs/repository-governance-playbook.md"
       - "docs/test-sharding.md"
       - ".github/workflows/reusable-test-shards.yml"
       - ".github/workflows/template-validation.yml"
@@ -50,6 +58,8 @@ jobs:
         run: git diff HEAD^ HEAD --check
       - name: Validate agent and skill metadata
         run: python3 scripts/validate-template.py
+      - name: Validate governance law files
+        run: python3 scripts/validate-governance-files.py
       - name: Test shard planner
         run: python3 -m unittest discover -s scripts/sharding -p 'test_*.py'
       - name: Smoke-test shard planner output

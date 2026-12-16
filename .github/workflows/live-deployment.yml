@@ -1,0 +1,45 @@
+name: Deploy
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Image tag to deploy. Defaults to the release tag when triggered from a release.
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  approval:
+    name: Await Production Approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://prod.example.com
+    steps:
+      - name: Confirm deployment request
+        run: |
+          echo "Deployment approved for tag ${DEPLOY_TAG}."
+        env:
+          DEPLOY_TAG: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.image_tag) || github.event.release.tag_name }}
+
+  deploy:
+    name: Deploy Approved Release
+    needs: approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy approved tag
+        env:
+          IMAGE_TAG: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.image_tag) || github.event.release.tag_name }}
+        run: ./scripts/deploy.sh production "$IMAGE_TAG"
