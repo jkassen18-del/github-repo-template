@@ -54,7 +54,7 @@ Open a test PR and confirm:
 2. PR validation jobs run and pass.
 3. Editing a workflow without `workflow-change-approved` fails PR validation.
 4. Workflow edit passes once the label is added.
-5. Merge to `main` triggers the single `Build Test Release` workflow and creates a release.
+5. Merge to `main` triggers the single `Release` workflow and creates a release.
 6. Deployment run shows **Review deployments** with selectable environments and
   only approved environments proceed.
 
