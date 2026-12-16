@@ -13,6 +13,7 @@ A language-agnostic starting point for application repositories. It provides con
 5. Add the correct language-specific build, test, lint, and security workflows.
 6. Configure repository rulesets / branch protection (see [Repository settings checklist](#repository-settings-checklist)).
 7. Add maintainers to `.github/CODEOWNERS` if required.
+8. Replace template placeholders with project-specific values and keep docs/config in sync with future code changes.
 
 ## Included
 
@@ -40,6 +41,30 @@ The template includes a shared `AGENTS.md`, GitHub Copilot instructions, special
 
 Keep always-loaded instructions concise. Put specialised procedures in on-demand skills and file-specific rules in `.github/instructions/`. Do not duplicate large instruction sets across agent files.
 
+For GitHub repository operations, this template treats specific skills as mandatory operating procedures:
+
+- Commit and history work: `skills/build-commits/SKILL.md`
+- Pull requests and merges: `skills/review-pull-request/SKILL.md`
+- Workflow authoring/debugging: `skills/ship-github-actions/SKILL.md`
+- Governance and required-check settings: `skills/secure-repo-governance/SKILL.md`
+
+These are enforced by `AGENTS.md`, `.github/copilot-instructions.md`, and `.github/instructions/github-repo-operations.instructions.md`.
+
+CI also enforces two guardrails on pull requests:
+
+- PRs that modify `.github/workflows/*` must include the label `workflow-change-approved`.
+- Changed files are scanned for stale placeholder tokens such as `your-project-name`, `replace-me`, `changeme`, and `TODO: replace`.
+
+## Template governance defaults
+
+This template ships with default agent governance to reduce drift as projects evolve:
+
+- Agents must update relevant docs/config when project behavior changes.
+- Placeholder text must be replaced once project facts are known.
+- Workflow files under `.github/workflows/` should not be changed unless explicitly requested.
+
+These rules are defined in `AGENTS.md`, `.github/copilot-instructions.md`, and `.github/instructions/template-governance.instructions.md`.
+
 ## Repository settings checklist
 
 Configure these in **Settings** after creating the repository. Template files cannot enforce repository settings by themselves.
@@ -52,6 +77,13 @@ Protect your default branch (`main` or your chosen default branch):
 - Require at least one approval where team size permits.
 - Require approval of the most recent reviewable push, if appropriate.
 - Require status checks that matter to this project.
+
+Recommended required checks for this template:
+
+- `Build`
+- `Test`
+- `Pull Request Validation / Validate pull request metadata`
+- `Pull Request Validation / Validate workflow edits and placeholders`
 - Require conversation resolution.
 - Block force pushes and branch deletion.
 - Restrict direct pushes to trusted maintainers where practical.
@@ -77,6 +109,8 @@ For a solo project, use sensible lightweight rules rather than making the reposi
 - Pin third-party Actions to verified full commit SHAs for high-assurance repositories.
 
 See [CI/CD Blueprint](docs/ci-cd-blueprint.md) for pipeline stages and artifact promotion, and [Test Sharding](docs/test-sharding.md) for reusable parallel test execution, balanced planning and runner-efficient concurrency.
+
+Use the [Repository Governance Playbook](docs/repository-governance-playbook.md) to apply branch protection, required checks, environment approvals, and policy labels after creating a repository from this template.
 
 ## GitHub Free runner strategy
 
