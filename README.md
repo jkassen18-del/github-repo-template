@@ -55,6 +55,12 @@ CI also enforces two guardrails on pull requests:
 - PRs that modify `.github/workflows/*` must include the label `workflow-change-approved`.
 - Changed files are scanned for stale placeholder tokens such as `your-project-name`, `replace-me`, `changeme`, and `TODO: replace`.
 
+Default pipeline shape in this template:
+
+- Pre-merge (`pull_request`): separate `Build` and `Test` workflows plus PR governance checks.
+- Post-merge (`push` to `main`): a single `Build Test Release` workflow runs build, test, and release creation.
+- Deployment is triggered from release publication and gated by environment approval.
+
 ## Template governance defaults
 
 This template ships with default agent governance to reduce drift as projects evolve:
