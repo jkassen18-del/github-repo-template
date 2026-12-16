@@ -16,10 +16,14 @@ Use branch rulesets in repository settings, or apply equivalent settings manuall
 - Require at least 1 approval
 - Require conversation resolution
 - Require status checks:
-  - `Build`
-  - `Test`
-  - `Pull Request Validation / Validate pull request metadata`
-  - `Pull Request Validation / Validate workflow edits and placeholders`
+  - `build`
+  - `lint`
+  - `unit-tests`
+  - `integration-tests`
+  - `Validate pull request metadata`
+  - `Validate workflow edits and placeholders`
+  - `Validate template structure`
+  - `Review dependency changes`
 - Block force pushes and branch deletion
 
 If merge queue is enabled, ensure required workflows also support `merge_group`.

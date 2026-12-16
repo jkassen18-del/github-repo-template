@@ -1,4 +1,4 @@
-name: Test
+name: PR CI
 
 on:
   pull_request:
@@ -7,12 +7,44 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
-  group: test-${{ github.ref }}
+  group: pr-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build (if Node project)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f package.json ]]; then
+            npm ci
+            npm run build --if-present
+          else
+            echo "No package.json found; skipping Build workflow commands in template mode."
+          fi
+
+      - name: Upload build artifact
+        if: hashFiles('dist/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-build
+          path: dist/
+          retention-days: 7
+
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -85,3 +117,13 @@ jobs:
           else
             echo "No package.json found; skipping integration tests in template mode."
           fi
+
+  dependency-review:
+    name: Review dependency changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check dependency changes
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high

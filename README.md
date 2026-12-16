@@ -24,7 +24,7 @@ A language-agnostic starting point for application repositories. It provides con
 | Pull requests | PR template and title validation |
 | Issues | Bug report and feature request forms |
 | Dependencies | Dependabot configuration |
-| CI | Pull request metadata, template validation and reusable parallel test sharding |
+| CI | Consolidated PR CI and PR governance checks plus reusable parallel test sharding |
 | Dependency security | Dependency review on pull requests |
 | Security | Security policy and responsible disclosure guidance |
 | Ownership | CODEOWNERS starter file |
@@ -57,7 +57,7 @@ CI also enforces two guardrails on pull requests:
 
 Default pipeline shape in this template:
 
-- Pre-merge (`pull_request`): separate `Build` and `Test` workflows plus PR governance checks.
+- Pre-merge (`pull_request`): two workflows only - `PR CI` (build, test, dependency review) and `PR Governance` (metadata, policy, template validation).
 - Post-merge (`push` to `main`): a single `Release` workflow runs build, test, and release creation.
 - Deployment is triggered from release publication and gated by environment approval.
 
@@ -88,8 +88,10 @@ Recommended required checks for this template:
 
 - `Build`
 - `Test`
-- `Pull Request Validation / Validate pull request metadata`
-- `Pull Request Validation / Validate workflow edits and placeholders`
+- `Validate pull request metadata`
+- `Validate workflow edits and placeholders`
+- `Validate template structure`
+- `Review dependency changes`
 - Require conversation resolution.
 - Block force pushes and branch deletion.
 - Restrict direct pushes to trusted maintainers where practical.
