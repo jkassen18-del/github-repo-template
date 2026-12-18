@@ -24,7 +24,7 @@ A language-agnostic starting point for application repositories. It provides con
 | Pull requests | PR template and title validation |
 | Issues | Bug report and feature request forms |
 | Dependencies | Dependabot configuration |
-| CI | Consolidated PR CI and PR governance checks plus reusable parallel test sharding |
+| CI | Build, Test, PR policy, Security, Release and Deploy workflows (Echotech delivery model) plus reusable parallel test sharding |
 | Dependency security | Dependency review on pull requests |
 | Security | Security policy and responsible disclosure guidance |
 | Ownership | CODEOWNERS starter file |
@@ -57,9 +57,11 @@ CI also enforces two guardrails on pull requests:
 
 Default pipeline shape in this template:
 
-- Pre-merge (`pull_request`): two workflows only - `PR CI` (build, test, dependency review) and `PR Governance` (metadata, policy, template validation).
-- Post-merge (`push` to `main`): a single `Release` workflow runs build, test, and release creation.
-- Deployment is triggered from release publication and gated by environment approval.
+- Pre-merge (`pull_request`, `merge_group`): `Build`, `Test` (including `Template checks`), `PR policy` (title, linked issue, workflow label, placeholders) and `Security` (dependency review, audit, secret pattern scan).
+- Post-merge (`push` to `main`): `Release` reuses `Build` and `Test`, then publishes a numbered tag whose notes record the validated revision and build checksum.
+- Deployment is a deliberate `Deploy` dispatch of a published tag. It rebuilds the exact tagged commit, verifies the checksum, runs `scripts/deploy.sh` and verifies the live revision. Only targets in `vars.DEPLOY_TARGETS` are allowed.
+
+See [.github/workflows/README.md](.github/workflows/README.md) for variables and required checks.
 
 ## Template governance defaults
 
@@ -88,10 +90,13 @@ Recommended required checks for this template:
 
 - `Build`
 - `Test`
-- `Validate pull request metadata`
-- `Validate workflow edits and placeholders`
-- `Validate template structure`
+- `Template checks`
+- `PR title`
+- `Verify linked issue`
+- `Workflow edits and placeholders`
 - `Review dependency changes`
+- `Dependency audit`
+- `Secret pattern scan`
 - Require conversation resolution.
 - Block force pushes and branch deletion.
 - Restrict direct pushes to trusted maintainers where practical.
@@ -184,9 +189,7 @@ If Linear is used for issues and/or projects
 
 ## Adding a project-specific CI workflow
 
-The included workflows deliberately validate repository collaboration and dependency changes without guessing your stack.
-
-Add a project-specific workflow under `.github/workflows/` that runs the actual commands for this repository. For example:
+`Build`, `Test` and `Deploy` run Node commands when `package.json` exists and skip application steps otherwise. For another stack, edit the build and test steps in `build.yml`, `test.yml` and `deploy.yml` to run this repository's real commands, keep the job names so required checks still match, and implement `scripts/deploy.sh`. For example:
 
 - Node.js: install with the lockfile (`npm ci`), lint, test, build.
 - Python: install pinned dependencies, lint/type-check, test.
