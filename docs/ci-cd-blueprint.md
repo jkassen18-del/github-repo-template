@@ -12,6 +12,8 @@ This is a reusable design, not a universal executable build. A template cannot s
 
 Do not rebuild separately for each environment. Promote the exact artifact that passed validation.
 
+The shipped workflows implement a storage-free variant of this: `Release` records the validated commit and a deterministic SHA256 of `dist/` in the release notes, and `Deploy` rebuilds that exact commit and refuses to deploy unless the checksum matches. Projects with non-reproducible builds should instead upload an immutable artifact (or image digest) in `Release` and promote it unchanged.
+
 ## GitHub Free runner capacity
 
 GitHub documents up to 20 concurrent standard GitHub-hosted jobs for GitHub Free, with a separate 5-job macOS cap. This is an account-level ceiling, not a target every workflow should consume. A workflow cannot raise the plan limit. GitHub Free currently includes $12 USD of monthly compute usage for eligible private/internal standard-runner usage, 500 MB shared artifact/package storage and 10 GB cache storage per repository. Standard hosted runners in public repositories are free.
